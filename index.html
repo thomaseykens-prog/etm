@@ -1,7 +1,620 @@
-<!doctype html>
-<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Exposure Time Meter</title>
-<style>body{font-family:system-ui,sans-serif;background:#14161a;color:#e8e8ea;margin:0;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center}
-.k{max-width:520px;padding:32px}h1{color:#3d8be0;margin:0 0 8px}p{color:#b8bcc4;line-height:1.5}.s{font-size:13px;color:#7a7f88;margin-top:28px}</style></head>
-<body><div class="k"><h1>Exposure Time Meter</h1><p>Model ETM-1 &middot; versie 3</p>
-<p>De handleiding komt binnenkort op deze pagina.</p><p class="s">Pagina bij de QR-code op het typeplaatje.</p></div></body></html>
+<title>Handleiding Exposure Time Meter</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: werkplaatsboek. Links een vaste inhoudstafel (breed scherm), rechts korte hoofdstukken
+   met tabellen en echte schermbeelden. Grote, rustige letter (Atkinson Hyperlegible = gemaakt voor
+   slecht lezen). Kleuren van het toestel zelf: marineblauw, zwart, rood. Nooit paars. */
+:root {
+  --bg: #F3F5F8;
+  --papier: #FFFFFF;
+  --fg: #141A22;
+  --zacht: #4A5563;
+  --lijn: #D5DBE3;
+  --navy: #0B2A5B;
+  --rood: #C1201A;
+  --rood-zacht: #FBE7E5;
+  --oranje: #B4570B;
+  --oranje-zacht: #FDF0E2;
+  --groen: #1D7A47;
+  --groen-zacht: #E3F3EA;
+  --code-bg: #EEF1F5;
+  --body: "Atkinson Hyperlegible", "Segoe UI", Verdana, sans-serif;
+  --mono: "IBM Plex Mono", Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E131A; --papier: #161D27; --fg: #E6EBF1; --zacht: #A2AEBC; --lijn: #2A3442;
+    --navy: #8FB2EE; --rood: #FF6B60; --rood-zacht: #3A1D1C; --oranje: #F0A55A; --oranje-zacht: #352614;
+    --groen: #6BD49B; --groen-zacht: #15301F; --code-bg: #1F2733; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E131A; --papier: #161D27; --fg: #E6EBF1; --zacht: #A2AEBC; --lijn: #2A3442;
+  --navy: #8FB2EE; --rood: #FF6B60; --rood-zacht: #3A1D1C; --oranje: #F0A55A; --oranje-zacht: #352614;
+  --groen: #6BD49B; --groen-zacht: #15301F; --code-bg: #1F2733; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 18px/1.65 var(--body);
+  padding-block: 0 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.boek { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 36px; }
+@media (max-width: 900px) { .boek { grid-template-columns: minmax(0, 1fr); } nav.inhoud { position: static !important; max-height: none !important; } }
+nav.inhoud {
+  position: sticky; top: env(safe-area-inset-top, 0px); align-self: start; max-height: 100vh; overflow-y: auto;
+  padding: 28px 0 24px; font-size: 16px;
+}
+nav.inhoud b { display: block; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--zacht); margin-bottom: 8px; }
+nav.inhoud ol { margin: 0; padding-left: 26px; display: grid; gap: 2px; }
+nav.inhoud a { color: var(--fg); text-decoration: none; }
+nav.inhoud a:hover, nav.inhoud a:focus-visible { color: var(--rood); text-decoration: underline; }
+main { min-width: 0; padding-top: 28px; display: grid; gap: 28px; }
+header.kop { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 24px; align-items: center;
+  background: var(--papier); border: 1px solid var(--lijn); border-radius: 14px; padding: 26px; }
+@media (max-width: 700px) { header.kop { grid-template-columns: minmax(0, 1fr); } }
+header.kop h1 { font-size: 40px; line-height: 1.1; margin: 0 0 6px; color: var(--navy); text-wrap: balance; }
+header.kop .ondertitel { font-size: 20px; margin: 0 0 14px; }
+header.kop img { border-radius: 10px; background: #F7F7F7; }
+.meta { font-family: var(--mono); font-size: 14px; color: var(--zacht); }
+section { background: var(--papier); border: 1px solid var(--lijn); border-radius: 14px; padding: 24px 26px; min-width: 0; scroll-margin-top: 12px; }
+h2 { font-size: 28px; line-height: 1.2; margin: 0 0 12px; color: var(--navy); text-wrap: balance; }
+h2 .nr { color: var(--rood); margin-right: 10px; font-variant-numeric: tabular-nums; }
+h3 { font-size: 21px; margin: 22px 0 8px; text-wrap: balance; }
+p { margin: 0 0 12px; max-width: 68ch; }
+ul, ol { margin: 0 0 12px; padding-left: 26px; max-width: 68ch; }
+li { margin: 3px 0; }
+.tabel { overflow-x: auto; margin: 6px 0 14px; }
+table { border-collapse: collapse; width: 100%; font-size: 17px; }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--lijn); }
+th { font-size: 14px; letter-spacing: .06em; text-transform: uppercase; color: var(--zacht); font-weight: 700; }
+td.num, .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+kbd { font-family: var(--body); font-weight: 700; font-size: 15px; border: 1px solid var(--lijn); border-bottom-width: 3px;
+  border-radius: 6px; padding: 1px 8px; background: var(--code-bg); white-space: nowrap; }
+code { font-family: var(--mono); font-size: 15px; background: var(--code-bg); border-radius: 4px; padding: 1px 5px; }
+figure { margin: 10px 0 16px; }
+img { max-width: 100%; height: auto; }
+figure img { display: block; max-width: 100%; height: auto; border-radius: 8px; }
+figcaption { font-size: 15px; color: var(--zacht); margin-top: 6px; }
+.twee { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 700px) { .twee { grid-template-columns: minmax(0, 1fr); } }
+.let { border-left: 6px solid var(--oranje); background: var(--oranje-zacht); border-radius: 8px; padding: 12px 16px; margin: 10px 0 14px; }
+.gevaar { border-left: 6px solid var(--rood); background: var(--rood-zacht); border-radius: 8px; padding: 12px 16px; margin: 10px 0 14px; }
+.tip { border-left: 6px solid var(--groen); background: var(--groen-zacht); border-radius: 8px; padding: 12px 16px; margin: 10px 0 14px; }
+.let p:last-child, .gevaar p:last-child, .tip p:last-child, .let ul:last-child, .gevaar ul:last-child { margin-bottom: 0; }
+.stappen { counter-reset: s; list-style: none; padding-left: 0; }
+.stappen > li { counter-increment: s; position: relative; padding-left: 46px; margin: 10px 0; }
+.stappen > li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%;
+  background: var(--rood); color: #fff; font-weight: 700; display: grid; place-items: center; font-size: 17px; }
+a { color: var(--navy); }
+a:focus-visible, kbd:focus-visible { outline: 3px solid var(--rood); outline-offset: 2px; }
+.voet { font-size: 15px; color: var(--zacht); text-align: center; }
+</style>
+
+<div class="boek">
+<nav class="inhoud" aria-label="Inhoud">
+  <b>Inhoud</b>
+  <ol>
+    <li><a href="#overzicht">Het toestel</a></li>
+    <li><a href="#knoppen">Knoppen</a></li>
+    <li><a href="#starten">Aanzetten en nieuwe opdracht</a></li>
+    <li><a href="#meetscherm">Het meetscherm</a></li>
+    <li><a href="#meten">Dikte meten</a></li>
+    <li><a href="#kalibreren">Kalibreren</a></li>
+    <li><a href="#temperatuur">Warme leidingen</a></li>
+    <li><a href="#belichting">Belichtingstijd</a></li>
+    <li><a href="#zone">Afzetzone</a></li>
+    <li><a href="#opslaan">Opslaan en meetpunten</a></li>
+    <li><a href="#uitlezen">Uitlezen (wifi / Bluetooth)</a></li>
+    <li><a href="#batterij">Batterij en laden</a></li>
+    <li><a href="#meldingen">Meldingen en piepjes</a></li>
+    <li><a href="#houders">Houders en riem</a></li>
+    <li><a href="#menu">Het menu (alles)</a></li>
+    <li><a href="#bijwerken">Software bijwerken</a></li>
+    <li><a href="#onderhoud">Onderhoud en veiligheid</a></li>
+    <li><a href="#problemen">Problemen oplossen</a></li>
+    <li><a href="#gegevens">Technische gegevens</a></li>
+  </ol>
+</nav>
+
+<main>
+<header class="kop">
+  <div>
+    <h1>Exposure Time Meter</h1>
+    <p class="ondertitel">Diktemeter en belichtingscalculator in 1 toestel.</p>
+    <p>Meet de wanddikte met ultrasoon. Het toestel rekent meteen de belichtingstijd uit en de afzetzone.</p>
+    <p class="meta">Thomas Eykens · handleiding v1.1 · 20/12/2026 · firmware met logboek, min-scan en IR</p>
+  </div>
+  <img src="beelden/schuin-taster.png" alt="Het toestel schuin van boven, met duale taster en 2 kabels" width="887" height="789">
+</header>
+
+<section id="overzicht">
+  <h2><span class="nr">1</span>Het toestel</h2>
+  <p>Je hebt 1 toestel voor 3 taken:</p>
+  <div class="tabel"><table>
+    <thead><tr><th>Taak</th><th>Wat het doet</th></tr></thead>
+    <tbody>
+      <tr><td>Dikte meten</td><td>Ultrasoon, P-E of E-E (door verf of coating). Met min-scan voor corrosie.</td></tr>
+      <tr><td>Belichtingstijd</td><td>Zelfde rekenwijze als je RT Calc-app (Structurix). Ci van vandaag rekent het zelf uit.</td></tr>
+      <tr><td>Afzetzone</td><td>Afstand voor 40 en 10 µSv/h, met of zonder collimator.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="let"><p><b>Geen gecertificeerd meettoestel.</b> Gebruik de dikte om snel een belichtingstijd te kiezen. Voor een officiële diktemeting gebruik je een gekalibreerde diktemeter.</p></div>
+  <div class="twee">
+    <figure><img src="beelden/achterkant.png" alt="Achterkant: rode handlus, 4 magneten, IR-venster, oogjes voor de riem" width="1079" height="611">
+      <figcaption>Achterkant: rode handlus, 4 magneten (grijs), IR-venster (zwart rondje onderaan), oogjes met ringen.</figcaption></figure>
+    <figure><img src="beelden/in-de-hand.png" alt="Het toestel in de linkerhand, duim aan de knoppen" width="1300" height="900">
+      <figcaption>Linkerhand in de lus, duim aan de knoppen. Je rechterhand is vrij voor de taster.</figcaption></figure>
+  </div>
+</section>
+
+<section id="knoppen">
+  <h2><span class="nr">2</span>Knoppen</h2>
+  <figure><img src="beelden/voorkant.png" alt="Voorkant met genummerde knoppen 1 tot 5" width="2043" height="659">
+    <figcaption>Voorkant. De nummers horen bij de tabel hieronder.</figcaption></figure>
+  <div class="tabel"><table>
+    <thead><tr><th>Nr</th><th>Knop</th><th>Wat doet hij</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>Draaiknop</td><td><b>Draaien</b> = waarde veranderen. <b>Drukken</b> = naar de volgende instelling.</td></tr>
+      <tr><td class="num">2</td><td>Aan / uit</td><td>1 x kort = aan. 2 x kort = uit.</td></tr>
+      <tr><td class="num">3</td><td>FREEZE</td><td>Meting vasthouden <b>en opslaan</b>. Nog eens = verder meten.</td></tr>
+      <tr><td class="num">4</td><td>MODUS</td><td>Wisselt: P-E → E-E → P-E min-scan → E-E min-scan.</td></tr>
+      <tr><td class="num">5</td><td>MENU</td><td>Menu openen. Nog eens = terug naar meten.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="twee">
+    <figure><img src="beelden/bovenrand.png" alt="Bovenrand met de 2 LEMO-bussen" width="1100" height="300">
+      <figcaption>Bovenrand: 2 LEMO-bussen. <b>Links = T (zender)</b>, rechts = R (ontvanger).</figcaption></figure>
+    <figure><img src="beelden/linkerkant.png" alt="Linkerkant met USB-C" width="700" height="300">
+      <figcaption>Linkerkant: USB-C om te laden.</figcaption></figure>
+  </div>
+  <div class="tip"><p>Duale taster: zender-stekker links (T), ontvanger rechts (R). Enkelvoudige taster: alleen links (T).
+  Zet een stipje verf bij T, dan verwissel je ze nooit.</p></div>
+</section>
+
+<section id="starten">
+  <h2><span class="nr">3</span>Aanzetten en nieuwe opdracht</h2>
+  <ol class="stappen">
+    <li>Druk 1 x kort op <kbd>aan/uit</kbd>. Het toestel piept 1 keer.</li>
+    <li>Je ziet 2 seconden de <b>zelftest</b>. Alles moet <b>OK</b> zijn. De IR-thermometer mag "niet" zijn (optie).</li>
+    <li>Dan komt <b>Nieuwe opdracht</b>. Kies met de draaiknop bron, FFD, buis en film.</li>
+    <li>Drukken op <b>START METEN</b> = meten.</li>
+  </ol>
+  <div class="twee">
+    <figure><img src="beelden/scherm-01-opstarten.png" alt="Zelftest bij het opstarten" width="824" height="504"><figcaption>Zelftest. Staat er FOUT: zie <a href="#problemen">Problemen oplossen</a>.</figcaption></figure>
+    <figure><img src="beelden/scherm-03-nieuwe-opdracht-ingevuld.png" alt="Scherm Nieuwe opdracht" width="824" height="504"><figcaption>Nieuwe opdracht: Ir192 met 59 Ci vandaag, buis 4", film D5.</figcaption></figure>
+  </div>
+  <div class="tabel"><table>
+    <thead><tr><th>Op Nieuwe opdracht</th><th>Doet</th></tr></thead>
+    <tbody>
+      <tr><td>Draaien</td><td>Waarde van de blauwe regel aanpassen</td></tr>
+      <tr><td>Drukken</td><td>Naar de volgende regel. Op START METEN = meten.</td></tr>
+      <tr><td><kbd>FREEZE</kbd> of <kbd>MODUS</kbd></td><td><b>Meteen meten</b> met de vorige instellingen</td></tr>
+      <tr><td><kbd>MENU</kbd></td><td>Het volledige menu</td></tr>
+    </tbody>
+  </table></div>
+  <p>De <b>Ci hoef je nooit in te geven</b>. Het toestel rekent elke dag zelf af vanaf de attestdatum. Een nieuw attest geef je alleen in als de bron vervangen wordt (zie <a href="#belichting">Belichtingstijd</a>).</p>
+  <p>De hoogspanning voor de taster staat pas aan als je meet. In de schermen Nieuwe opdracht, Menu en Uitlezen staat ze uit.</p>
+</section>
+
+<section id="meetscherm">
+  <h2><span class="nr">4</span>Het meetscherm</h2>
+  <figure><img src="beelden/scherm-04-meten-pe.png" alt="Meetscherm met dikte 12,7 mm, belichting en A-scan" width="824" height="504">
+    <figcaption>Meetscherm: P-E, 12,7 mm, Ir192 59 Ci, buis 4", belichting 7 s.</figcaption></figure>
+  <div class="tabel"><table>
+    <thead><tr><th>Waar</th><th>Wat je ziet</th></tr></thead>
+    <tbody>
+      <tr><td>Bovenbalk links</td><td><b>KNOP: gain</b> = wat de draaiknop nu doet</td></tr>
+      <tr><td>Bovenbalk</td><td>Datum en uur · <b>HV</b> = hoogspanning aan · batterij in %</td></tr>
+      <tr><td>Links groot</td><td>Modus (P-E / E-E / MIN-SCAN), meetpunt (MP), de <b>dikte in mm</b></td></tr>
+      <tr><td>Links onder</td><td>Geluidssnelheid (al gecorrigeerd voor temperatuur), temperatuur, IR = gemeten, gain</td></tr>
+      <tr><td>Rechts</td><td>Film en densiteit, bron en Ci van vandaag, attest, FFD, doorstraalde dikte, <b>tijd</b>, zone</td></tr>
+      <tr><td>Onder</td><td>A-scan. B1 = eerste bodemecho. Grijs vak links = blokkering. Oranje lijnen = drempel.</td></tr>
+    </tbody>
+  </table></div>
+  <h3>De draaiknop op het meetscherm</h3>
+  <p>Drukken wisselt wat de draaiknop doet. Het gekozen ding wordt <b>geel</b> en staat linksboven.</p>
+  <div class="tabel"><table>
+    <thead><tr><th>Na drukken</th><th>Draaien doet</th></tr></thead>
+    <tbody>
+      <tr><td>gain</td><td>Versterking 2 tot 47 dB</td></tr>
+      <tr><td>bron</td><td>1 klik = andere bron (Ir192 ⇄ Se75)</td></tr>
+      <tr><td>FFD</td><td>Buis groter/kleiner, of FFD per 10 mm (snel draaien = 50 mm)</td></tr>
+      <tr><td>film</td><td>D4 → D5 → D7 → D8 → DRT</td></tr>
+      <tr><td>meetpunt</td><td>Volgend/vorig meetpunt (voor het logboek)</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="meten">
+  <h2><span class="nr">5</span>Dikte meten</h2>
+  <ol class="stappen">
+    <li>Koppelmiddel op de buis.</li>
+    <li>Taster vlak en stil op de buis.</li>
+    <li>Lees de dikte. Met <kbd>FREEZE</kbd> hou je ze vast en sla je ze op.</li>
+  </ol>
+  <h3>P-E of E-E?</h3>
+  <div class="tabel"><table>
+    <thead><tr><th>Modus</th><th>Meet</th><th>Gebruik bij</th></tr></thead>
+    <tbody>
+      <tr><td><b>P-E</b> (puls-echo)</td><td>Van de puls tot de 1e bodemecho. <b>Verf telt mee</b>.</td><td>Blank staal. Dunne wand. Zwakke echo.</td></tr>
+      <tr><td><b>E-E</b> (echo-echo)</td><td>Tussen 1e en 2e bodemecho. <b>Verf telt niet mee</b>.</td><td>Geverfde of gecoate buis. Je hebt minstens 2 echo's nodig.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="twee">
+    <figure><img src="beelden/scherm-05-meten-ee.png" alt="E-E meting met B1 en B2" width="824" height="504"><figcaption>E-E op een buis met 0,5 mm coating: 12,7 mm. In P-E stond er 13,8 mm.</figcaption></figure>
+    <figure><img src="beelden/scherm-06-min-scan.png" alt="Min-scan met dunste plek 9,4 mm" width="824" height="504"><figcaption>Min-scan: de dunste plek (9,4) blijft groot staan, "nu 10,2" is de meting van dit moment.</figcaption></figure>
+  </div>
+  <h3>Min-scan (corrosie zoeken)</h3>
+  <ul>
+    <li>Druk op <kbd>MODUS</kbd> tot er <b>MIN-SCAN</b> staat.</li>
+    <li>Schuif de taster langzaam over de buis.</li>
+    <li>Groot getal = <b>de dunste plek</b> tot nu toe. Klein: "nu" = wat je nu meet, (getal) = aantal metingen.</li>
+    <li>Een losse foute meting telt niet: pas als 2 metingen na elkaar overeenkomen.</li>
+    <li><kbd>FREEZE</kbd> = de dunste waarde opslaan. Nog eens <kbd>FREEZE</kbd> = nieuwe scan.</li>
+  </ul>
+  <h3>Taster: duaal of enkelvoudig</h3>
+  <p>Stel dit in via Menu → <b>Taster</b>. Het bepaalt de blokkering na de puls.</p>
+  <div class="tabel"><table>
+    <thead><tr><th>Taster</th><th>Blokkering</th><th>P-E betrouwbaar vanaf</th></tr></thead>
+    <tbody>
+      <tr><td>Duaal (2 elementen, standaard)</td><td class="num">1,0 µs</td><td class="num">± 1,3 mm</td></tr>
+      <tr><td>Enkelvoudig (1 element)</td><td class="num">2,0 µs</td><td class="num">± 4,3 mm</td></tr>
+    </tbody>
+  </table></div>
+  <div class="let"><p><b>Dunner dan dat in P-E?</b> Dan valt de 1e echo in de blokkering. Het toestel ziet de 2e echo en toont het <b>dubbele</b> (bv. 3 mm wordt 6 mm). Daarom zie je in het oranje: <b>"dun? controleer met E-E"</b>. Meet dan in E-E.</p></div>
+  <h3>Alarm minimumdikte</h3>
+  <p>Menu → <b>Alarm minimumdikte</b>. Onder die waarde wordt de dikte <b>rood</b> en piept het toestel 2 keer. 0 = uit.</p>
+  <figure><img src="beelden/scherm-09-alarm.png" alt="Alarm: dikte onder 13,0 mm in het rood" width="824" height="504"><figcaption>Alarm op 13,0 mm.</figcaption></figure>
+</section>
+
+<section id="kalibreren">
+  <h2><span class="nr">6</span>Kalibreren op een trappenblok</h2>
+  <p>Doe dit bij elke nieuwe taster, en als het materiaal of de temperatuur anders is. Het toestel leert zo de geluidssnelheid en het nulpunt.</p>
+  <ol class="stappen">
+    <li>Menu → <b>Temperatuur kal.-blok</b>: temperatuur van het blok (meestal 20 °C).</li>
+    <li>Menu → <b>Kalibreren (trappenblok)</b> → drukken.</li>
+    <li>Draai tot de <b>dikte van trap 1</b> klopt (bv. 5,0 mm). Taster op trap 1. Drukken.</li>
+    <li>Draai tot de <b>dikte van trap 2</b> klopt (bv. 20,0 mm). Taster op trap 2. Drukken.</li>
+    <li>"OK: v = 5920 m/s" en 2 piepjes. Drukken = meten.</li>
+  </ol>
+  <figure><img src="beelden/scherm-16-kalibratie.png" alt="Kalibratie gelukt" width="824" height="504"><figcaption>Kalibratie gelukt. Ze wordt ook bewaard in het bestand kal.csv (zie <a href="#uitlezen">Uitlezen</a>).</figcaption></figure>
+  <div class="tip"><p>Kies 2 trappen ver uit elkaar (bv. 5 en 20 mm). Liggen ze te dicht bij elkaar, dan zegt het toestel "Kalibratie mislukt".</p></div>
+</section>
+
+<section id="temperatuur">
+  <h2><span class="nr">7</span>Warme leidingen</h2>
+  <p>In warm staal gaat het geluid trager. Zonder correctie meet je <b>te dik</b>: ± 1 % per 55 °C.</p>
+  <div class="tabel"><table>
+    <thead><tr><th>Voorbeeld 12,7 mm op 150 °C</th><th>Toestel toont</th></tr></thead>
+    <tbody>
+      <tr><td>Zonder correctie (20 °C ingesteld)</td><td class="num">13,0 mm (fout)</td></tr>
+      <tr><td>Met correctie (IR of 150 °C ingegeven)</td><td class="num">12,7 mm</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Temperatuur meten met de IR-thermometer (optie)</h3>
+  <ul>
+    <li>De sensor kijkt door het <b>venster in de achterkant</b>.</li>
+    <li>Hang het toestel met de <b>magneten op de buis</b>. Dan meet hij de buis.</li>
+    <li>Linksonder staat dan bv. <code>150C IR</code>.</li>
+    <li>Zonder sensor, of Menu → Temperatuur: IR-meter = uit: geef de temperatuur zelf in (Menu → <b>Temperatuur (manueel)</b>).</li>
+  </ul>
+  <div class="let"><p>Hou je het toestel in de hand, dan meet de IR-sensor je hand (± 33 °C). Zet IR dan uit of hang het toestel op de buis.</p></div>
+  <div class="let"><p><b>Blank metaal glimt</b>: de IR-sensor meet daar te koud. Op een geverfde of geroeste buis klopt hij wel. Twijfel: temperatuur zelf ingeven.</p></div>
+  <div class="gevaar"><p><b>Niet ophangen aan een buis warmer dan 60 °C.</b> De LiPo zit 3 mm achter de achterwand. Ziet de IR een hete buis, dan staat er "BUIS &gt; 60C: niet ophangen".</p></div>
+  <div class="gevaar"><p><b>Taster te heet.</b> Een gewone duale taster mag meestal maar tot ± 60 °C. Boven Menu → <b>Taster max. temperatuur</b> wordt de temperatuur <b>rood</b>. Gebruik dan een hoge-temperatuurtaster en meet kort.</p></div>
+</section>
+
+<section id="belichting">
+  <h2><span class="nr">8</span>Belichtingstijd</h2>
+  <p>Het toestel rekent zoals je RT Calc-app. Zelfde gegevens (Structurix-grafiek van Waygate), zelfde afstemming.</p>
+  <div class="tabel"><table>
+    <thead><tr><th>Wat</th><th>Hoe</th></tr></thead>
+    <tbody>
+      <tr><td>Doorstraalde dikte (film)</td><td><b>DW = 2 x wanddikte</b> (dubbele wand)</td></tr>
+      <tr><td>Doorstraalde dikte (DRT)</td><td><b>3 x wanddikte</b>, ½ x D8-tijd bij densiteit 2,5 (jouw DRT-regel)</td></tr>
+      <tr><td>Bron</td><td>Ci van vandaag uit het attest (Ir192 T½ 73,8 d, Se75 T½ 119,8 d), afgerond</td></tr>
+      <tr><td>Film</td><td>D4, D5 (standaard), D7, D8 of DRT. Densiteit instelbaar (standaard 2,0).</td></tr>
+      <tr><td>Afstand</td><td>FFD vrij in mm, of buismaat (FFD = buitendiameter + 10 mm collimator)</td></tr>
+      <tr><td>Afstemming</td><td>Ir192 x 1,237 (zoals RT Calc). Se75 nog niet afgestemd.</td></tr>
+    </tbody>
+  </table></div>
+  <h3>FFD bij een buismaat (bron tegen de buis)</h3>
+  <div class="tabel"><table>
+    <thead><tr><th>Buis</th><th>OD (mm)</th><th>FFD (mm)</th><th>Buis</th><th>OD (mm)</th><th>FFD (mm)</th></tr></thead>
+    <tbody>
+      <tr><td>2"</td><td class="num">60,3</td><td class="num">70</td><td>8"</td><td class="num">219,1</td><td class="num">229</td></tr>
+      <tr><td>3"</td><td class="num">88,9</td><td class="num">99</td><td>10"</td><td class="num">273,1</td><td class="num">283</td></tr>
+      <tr><td>4"</td><td class="num">114,3</td><td class="num">124</td><td>12"</td><td class="num">323,9</td><td class="num">334</td></tr>
+      <tr><td>5"</td><td class="num">141,3</td><td class="num">151</td><td>14"</td><td class="num">355,6</td><td class="num">366</td></tr>
+      <tr><td>6"</td><td class="num">168,3</td><td class="num">178</td><td>16"</td><td class="num">406,4</td><td class="num">416</td></tr>
+    </tbody>
+  </table></div>
+  <p>Er zijn ook 1", 1½", 2½" en 18" tot 36".</p>
+  <h3>Nieuwe bron (attest)</h3>
+  <ol class="stappen">
+    <li>Menu → <b>Ir192: Ci op attest</b> (of Se75). Drukken, draaien tot de Ci klopt, drukken.</li>
+    <li>Menu → <b>Ir192: datum attest</b>. 1 klik = 1 dag, snel draaien = 1 week.</li>
+    <li>Klaar. Elke bron onthoudt zijn eigen attest. Wisselen kost 1 klik.</li>
+  </ol>
+  <div class="twee">
+    <figure><img src="beelden/scherm-18-drt-zone.png" alt="DRT: 2 min 27 s, zone met collimator" width="824" height="504"><figcaption>DRT, Ir192 11 Ci, FFD 600 mm: 2 min 27 s. Dat is hetzelfde als RT Calc.</figcaption></figure>
+    <figure><img src="beelden/scherm-21-attest-toekomst.png" alt="Waarschuwing attest in de toekomst" width="824" height="504"><figcaption>Tikfout in de attestdatum? Dan staat er in het rood "ATTEST IN DE TOEKOMST?".</figcaption></figure>
+  </div>
+  <div class="tabel"><table>
+    <thead><tr><th>Melding rechts</th><th>Betekenis</th></tr></thead>
+    <tbody>
+      <tr><td><b>BUITEN</b> (oranje)</td><td>Doorstraalde dikte buiten de grafiek (Ir192 10-90 mm, Se75 5-40 mm). Tijd is een schatting.</td></tr>
+      <tr><td><b>&gt; 10 uur</b></td><td>Onzinnige tijd: verkeerde dikte, film of bron?</td></tr>
+      <tr><td><b>nog 54 d tot 5 Ci</b></td><td>Over 54 dagen is de bron zwakker dan je grens. Oranje als het minder dan 30 dagen is.</td></tr>
+      <tr><td><b>BRON ONDER 5 Ci</b></td><td>De bron is zwakker dan je grens (Menu → Waarschuwen: bron onder).</td></tr>
+      <tr><td><b>geen dikte</b></td><td>Eerst een geldige dikte meten.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="let"><p>De belichtingstijd is een <b>startwaarde</b>. Controleer je eerste opname altijd (densiteit, of grijswaarde bij DRT).</p></div>
+</section>
+
+<section id="zone">
+  <h2><span class="nr">9</span>Afzetzone</h2>
+  <p>Rechts onder op het meetscherm: de afstand waarop het dosistempo zakt tot je 2 grenzen (standaard 40 en 10 µSv/h).</p>
+  <div class="tabel"><table>
+    <thead><tr><th>Instelling</th><th>Je ziet</th></tr></thead>
+    <tbody>
+      <tr><td>Collimator: geen</td><td>zone 40: 85 m · 10: 169 m (Ir192 59 Ci)</td></tr>
+      <tr><td>Collimator: 60° (TCN799)</td><td>Afstand <b>naast/achter</b> de collimator (4,3 HVL Ir192, 16 HVL Se75), en in het oranje de afstand <b>in de bundel</b></td></tr>
+      <tr><td>Collimator: 90°</td><td>Zelfde HVL als 60° (aanname, zoals in RT Calc)</td></tr>
+    </tbody>
+  </table></div>
+  <p>Formule: H = Γ x Ci x 2<sup>-n</sup> / r². Γ = 4,81 mSv/h per Ci op 1 m (Ir192), 2,0 (Se75). Zelfde als RT Calc.</p>
+  <div class="gevaar"><p>De zone houdt <b>geen rekening</b> met afscherming door de buis of het werkstuk. Hij is dus veilig (te groot). <b>Meet altijd na met je dosistempometer</b> en volg de regels van de site.</p></div>
+</section>
+
+<section id="opslaan">
+  <h2><span class="nr">10</span>Opslaan en meetpunten</h2>
+  <ul>
+    <li><kbd>FREEZE</kbd> = meting opslaan. Je ziet <b>"#12 opgeslagen"</b> en hoort 1 lange piep.</li>
+    <li>Er wordt bewaard: datum, tijd, meetpunt, modus, dikte, temperatuur, gain, bron, Ci, film, FFD, buis, belichtingstijd, laatste kalibratie <b>en de volledige A-scan</b>.</li>
+    <li>Het meetpunt springt daarna vanzelf naar het volgende.</li>
+    <li>Plaats voor ± <b>2.460 metingen</b> met A-scan. Vol: "GEHEUGEN VOL" en 3 piepjes. Lees uit en wis.</li>
+  </ul>
+  <figure><img src="beelden/scherm-07-opgeslagen.png" alt="Meting #1 opgeslagen" width="824" height="504"><figcaption>Na FREEZE: vastgehouden en opgeslagen als #1.</figcaption></figure>
+  <h3>Meetpunten met een naam</h3>
+  <p>Zonder lijst heten de meetpunten 1, 2, 3... Wil je namen (bv. <code>ISO12-L3</code>):</p>
+  <ol class="stappen">
+    <li>Open de wifi-pagina (zie <a href="#uitlezen">Uitlezen</a>).</li>
+    <li>Klik op <b>Meetpunten</b>. Typ 1 naam per regel. Max 300 namen.</li>
+    <li>Klik <b>Meetpunten bewaren</b>.</li>
+    <li>Op het meetscherm: drukken tot "meetpunt" geel is, dan draaien om te kiezen.</li>
+  </ol>
+</section>
+
+<section id="uitlezen">
+  <h2><span class="nr">11</span>Uitlezen (wifi / Bluetooth)</h2>
+  <div class="let"><p>Wifi en Bluetooth staan <b>standaard uit</b>. Ze gaan alleen aan in het scherm Uitlezen. Doe dit in de keet of thuis: op een site mag zenden meestal niet zomaar.</p></div>
+  <ol class="stappen">
+    <li>Menu → <b>Uitlezen (wifi / BT)</b> → drukken.</li>
+    <li>Op je gsm of pc: verbind met het wifi-netwerk <code>ETM-xxxx</code>. Het wachtwoord staat op het scherm (10 letters/cijfers, willekeurig gemaakt, blijft altijd hetzelfde).</li>
+    <li>Open de browser: <code>http://192.168.4.1</code></li>
+    <li>Klaar? Druk op <kbd>MENU</kbd>. Wifi en Bluetooth gaan weer uit.</li>
+  </ol>
+  <figure><img src="beelden/scherm-20-uitlezen.png" alt="Scherm Uitlezen met netwerknaam en wachtwoord" width="824" height="504"><figcaption>Scherm Uitlezen. De hoogspanning staat uit.</figcaption></figure>
+  <h3>Op de webpagina</h3>
+  <div class="tabel"><table>
+    <thead><tr><th>Knop</th><th>Doet</th></tr></thead>
+    <tbody>
+      <tr><td>Logboek downloaden (CSV)</td><td>Alle metingen. Opent in Excel (puntkomma, komma als decimaal).</td></tr>
+      <tr><td>Klik op een meting</td><td>Toont de A-scan van die meting</td></tr>
+      <tr><td>A-scan als CSV</td><td>2048 punten (sample; tijd in µs; waarde) van de gekozen meting</td></tr>
+      <tr><td>Kalibraties (CSV)</td><td>Alle geslaagde kalibraties</td></tr>
+      <tr><td>Meetpunten</td><td>Lijst met namen aanpassen</td></tr>
+      <tr><td>Alles wissen</td><td>Typ de <b>code</b> die rechtsboven op het toestel staat (4 cijfers, elke keer nieuw). Kan 30 s duren. De nummers lopen daarna door.</td></tr>
+      <tr><td>Software bijwerken</td><td>Zie <a href="#bijwerken">Software bijwerken</a></td></tr>
+    </tbody>
+  </table></div>
+  <h3>Kolommen in het logboek</h3>
+  <p class="mono" style="white-space:normal">nr · datum · tijd · meetpunt · modus · min_scan · dikte_mm · geldig · snelheid_ms · temp_c · gain_db · amplitude · bron · ci_nu · film · ffd_mm · buis · belichting_s · kalibratie · ascan</p>
+  <h3>Bluetooth</h3>
+  <p>App <b>Serial Bluetooth Terminal</b> (Android) of <b>nRF Connect</b>. Verbind met <code>ETM-xxxx</code>. Typ:</p>
+  <div class="tabel"><table>
+    <thead><tr><th>Typ</th><th>Je krijgt</th></tr></thead>
+    <tbody>
+      <tr><td><code>aantal</code></td><td>Aantal metingen en vrije ruimte</td></tr>
+      <tr><td><code>laatste</code></td><td>De laatste meting</td></tr>
+      <tr><td><code>regel 12</code></td><td>Meting nummer 12</td></tr>
+      <tr><td><code>lijst</code></td><td>Alles, regel per regel (<code>stop</code> = stoppen)</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="batterij">
+  <h2><span class="nr">12</span>Batterij en laden</h2>
+  <div class="tabel"><table>
+    <thead><tr><th>Wat</th><th>Waarde</th></tr></thead>
+    <tbody id="bat-tabel">
+      <tr><td>Batterij</td><td>LiPo 1 cel, 5000 mAh</td></tr>
+      <tr><td>Laden</td><td>USB-C (linkerkant), gewone gsm-lader 5 V</td></tr>
+      <tr><td>Waarschuwing</td><td>Onder 10 %: 2 korte piepjes, batterij wordt oranje/rood</td></tr>
+      <tr><td>Stop</td><td>3 x na elkaar onder 3,35 V: hoogspanning uit, "BATTERIJ LEEG", 3 lange piepjes. Instellingen worden bewaard.</td></tr>
+      <tr><td>Uit</td><td>Na 60 s "batterij leeg" gaat het toestel <b>vanzelf uit</b> (spaart de LiPo). Laden, dan opnieuw aanzetten.</td></tr>
+      <tr><td>Hoe lang mee</td><td>± <b>3 uur</b> meten met scherm op 100 %. Langer: helderheid lager (menu). Alleen rekenen (geen meting): ± 8-10 uur.</td></tr>
+      <tr><td>Laden</td><td>± 2,5 uur met een lader van 2,4 A, ± 5,5 uur met 1 A. Toestel uit tijdens het laden.</td></tr>
+    </tbody>
+  </table></div>
+  <figure><img src="beelden/scherm-10-batterij-leeg.png" alt="Melding batterij leeg" width="824" height="504"><figcaption>Batterij leeg: meten stopt om de LiPo te sparen. Aan de lader gaat het vanzelf verder.</figcaption></figure>
+  <div class="gevaar">
+    <p><b>LiPo-regels</b></p>
+    <ul>
+      <li>Laden tussen 0 en 45 °C. Niet laden in de vrieskou of in een hete auto.</li>
+      <li>Laat het toestel niet in de zon achter de voorruit liggen.</li>
+      <li>Bolle behuizing of zoete geur? Niet meer laden. Batterij vervangen.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="meldingen">
+  <h2><span class="nr">13</span>Meldingen en piepjes</h2>
+  <div class="tabel"><table>
+    <thead><tr><th>Je hoort</th><th>Betekenis</th></tr></thead>
+    <tbody>
+      <tr><td>Kort tikje</td><td>Knop ingedrukt</td></tr>
+      <tr><td>1 x lang</td><td>Meting opgeslagen</td></tr>
+      <tr><td>2 x middel</td><td>Onder de minimumdikte (alarm)</td></tr>
+      <tr><td>2 x kort</td><td>Batterij onder 10 % · kalibratie gelukt</td></tr>
+      <tr><td>3 x lang</td><td>Opslaan mislukt / geheugen vol · kalibratie mislukt · batterij leeg</td></tr>
+    </tbody>
+  </table></div>
+  <p>Zoemer uit: Menu → <b>Zoemer</b>.</p>
+  <div class="tabel"><table>
+    <thead><tr><th>Op het scherm</th><th>Betekenis</th><th>Wat doen</th></tr></thead>
+    <tbody>
+      <tr><td><b>HEET</b> (bovenbalk)</td><td>LiPo boven 50 °C: 2 piepjes</td><td>Uit de zon, niet op een hete buis</td></tr>
+      <tr><td>TE HEET</td><td>LiPo boven 55 °C of chip boven 85 °C: hoogspanning uit, scherm donkerder</td><td>Laten afkoelen. Gaat vanzelf weer onder 50 °C</td></tr>
+      <tr><td>BATTERIJ TE WARM</td><td>LiPo boven 60 °C: toestel gaat uit</td><td>Afkoelen, pas dan aanzetten of laden</td></tr>
+      <tr><td>BATTERIJ LEEG</td><td>Onder 3,35 V</td><td>Laden</td></tr>
+      <tr><td>GEEN SIGNAAL (FPGA)</td><td>Meetdeel antwoordt niet meer. De oude dikte wordt gewist (geen foute belichting).</td><td>Uit en aan. Blijft het: draden SPI nakijken</td></tr>
+      <tr><td>KLOK NAKIJKEN</td><td>Klok heeft stilgestaan (knoopcel leeg). Geen Ci, tijd of zone: een foute datum geeft een te kleine zone.</td><td>Menu: klok instellen. Knoopcel vervangen</td></tr>
+      <tr><td>BUIS &gt; 60C: niet ophangen</td><td>IR ziet een hete buis</td><td>Toestel in de hand houden, niet met de magneten ophangen</td></tr>
+      <tr><td>FPGA antwoordt niet</td><td>Meetdeel reageert niet</td><td>Uit en aan zetten. Blijft het: zie <a href="#problemen">problemen</a>.</td></tr>
+      <tr><td>--,- mm</td><td>Geen echo</td><td>Koppelmiddel? Taster vlak? Gain hoger?</td></tr>
+      <tr><td>dun? controleer met E-E</td><td>P-E kan verdubbelen</td><td>Meet in E-E</td></tr>
+    </tbody>
+  </table></div>
+  <div class="twee">
+    <figure><img src="beelden/scherm-11-te-heet.png" alt="Melding te heet" width="824" height="504"><figcaption>Te heet: meten stopt tot het toestel afkoelt.</figcaption></figure>
+    <figure><img src="beelden/scherm-12-taster-los.png" alt="Taster los: geen dikte" width="824" height="504"><figcaption>Taster los: "--,-". Er wordt nooit een valse dikte getoond.</figcaption></figure>
+  </div>
+  <div class="twee">
+    <figure><img src="beelden/scherm-23-geen-signaal.png" alt="Geen signaal van het meetdeel" width="824" height="504"><figcaption>Geen signaal: de oude dikte is weg, er wordt geen belichtingstijd meer getoond.</figcaption></figure>
+    <figure><img src="beelden/scherm-22-klok-nakijken.png" alt="Klok nakijken" width="824" height="504"><figcaption>Klok heeft stilgestaan: geen Ci, geen tijd, geen zone tot je de klok instelt.</figcaption></figure>
+  </div>
+</section>
+
+<section id="houders">
+  <h2><span class="nr">14</span>Houders en riem</h2>
+  <div class="tabel"><table>
+    <thead><tr><th>Houder</th><th>Gebruik</th><th>Let op</th></tr></thead>
+    <tbody>
+      <tr><td>Rode handlus</td><td>Linkerhand erin, duim aan de knoppen</td><td>Klittenband op maat van je hand</td></tr>
+      <tr><td>4 magneten</td><td>Toestel op een stalen buis hangen (ook voor de IR-meting)</td><td>Alleen op staal. Niet op inox of aluminium. <b>Weg van films en cassettes.</b></td></tr>
+      <tr><td>D-ringen + riem</td><td>Rond je nek of over je schouder</td><td>Riem niet tussen draaiende delen</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="menu">
+  <h2><span class="nr">15</span>Het menu (alles)</h2>
+  <p><kbd>MENU</kbd> → draaien = kiezen → drukken = wijzigen (regel wordt <b>rood</b>) → draaien = waarde → drukken = klaar. <kbd>MENU</kbd> = terug naar meten.</p>
+  <div class="twee">
+    <figure><img src="beelden/scherm-13-menu-1.png" alt="Menu deel 1" width="824" height="504"></figure>
+    <figure><img src="beelden/scherm-14-menu-2.png" alt="Menu deel 2" width="824" height="504"></figure>
+  </div>
+  <div class="tabel"><table>
+    <thead><tr><th>Menu</th><th>Wat</th><th>Bereik</th><th>Standaard</th></tr></thead>
+    <tbody>
+      <tr><td>Bron in gebruik</td><td>Ir192 of Se75</td><td>–</td><td>Se75</td></tr>
+      <tr><td>Se75 / Ir192: Ci op attest</td><td>Activiteit op het attest</td><td class="num">1 - 150 Ci</td><td class="num">60</td></tr>
+      <tr><td>Se75 / Ir192: datum attest</td><td>Datum van het attest</td><td>1 klik = 1 dag</td><td>–</td></tr>
+      <tr><td>Waarschuwen: bron onder</td><td>Grens voor "bron zwak"</td><td class="num">0 - 100 Ci</td><td class="num">5</td></tr>
+      <tr><td>Film</td><td>D4, D5, D7, D8, DRT</td><td>–</td><td>D5</td></tr>
+      <tr><td>Densiteit (film)</td><td>Gewenste densiteit</td><td class="num">1,5 - 3,5</td><td class="num">2,0</td></tr>
+      <tr><td>FFD-soort</td><td>Vrij (mm) of buis</td><td>–</td><td>Vrij</td></tr>
+      <tr><td>FFD (bron - film)</td><td>Afstand of buismaat</td><td class="num">100 - 2000 mm / 1" - 36"</td><td class="num">700 mm</td></tr>
+      <tr><td>Collimator</td><td>Geen, 60° (TCN799), 90°</td><td>–</td><td>Geen</td></tr>
+      <tr><td>Zonegrens 1 / 2</td><td>Dosistempo voor de zone</td><td class="num">1 - 500 µSv/h</td><td class="num">40 / 10</td></tr>
+      <tr><td>Modus</td><td>P-E of E-E</td><td>–</td><td>P-E</td></tr>
+      <tr><td>Min-scan</td><td>Dunste plek onthouden</td><td>aan / uit</td><td>uit</td></tr>
+      <tr><td>Taster</td><td>Duaal of enkelvoudig (zet de blokkering)</td><td>–</td><td>Duaal</td></tr>
+      <tr><td>Alarm minimumdikte</td><td>Rood + piep onder deze dikte</td><td class="num">0 - 100 mm</td><td>uit</td></tr>
+      <tr><td>Meetpunt</td><td>Naam/nummer voor het logboek</td><td>–</td><td class="num">1</td></tr>
+      <tr><td>Versterking</td><td>Gain</td><td class="num">2 - 47 dB</td><td class="num">40</td></tr>
+      <tr><td>Geluidssnelheid (kal.)</td><td>Snelheid bij de kalibratietemperatuur</td><td class="num">1000 - 9990 m/s</td><td class="num">5920</td></tr>
+      <tr><td>Drempel</td><td>Hoe groot een echo moet zijn</td><td class="num">3 - 60 %</td><td class="num">6</td></tr>
+      <tr><td>Kalibreren (trappenblok)</td><td>Zie hoofdstuk 6. Toont de laatste datum.</td><td>–</td><td>–</td></tr>
+      <tr><td>Blokkering na puls</td><td>Toont ook vanaf welke dikte P-E werkt</td><td class="num">0,5 - 4,0 µs</td><td class="num">1,0</td></tr>
+      <tr><td>Temperatuur: IR-meter</td><td>IR-sensor gebruiken</td><td>aan / uit</td><td>aan</td></tr>
+      <tr><td>Temperatuur (manueel)</td><td>Als er geen IR is</td><td class="num">-20 - 400 °C</td><td class="num">20</td></tr>
+      <tr><td>Temperatuur kal.-blok</td><td>Temperatuur van het trappenblok</td><td class="num">-20 - 400 °C</td><td class="num">20</td></tr>
+      <tr><td>Taster max. temperatuur</td><td>Boven deze waarde: rood</td><td class="num">30 - 500 °C</td><td class="num">60</td></tr>
+      <tr><td>Zoemer</td><td>Piepjes</td><td>aan / uit</td><td>aan</td></tr>
+      <tr><td>Helderheid</td><td>Scherm</td><td class="num">10 - 100 %</td><td class="num">80</td></tr>
+      <tr><td>Klok: dag / maand / jaar / uur / minuut</td><td>Datum en uur (31/02 kan niet)</td><td>–</td><td>–</td></tr>
+      <tr><td>Uitlezen (wifi / BT)</td><td>Zie hoofdstuk 11</td><td>–</td><td>–</td></tr>
+      <tr><td>Terug naar meten</td><td>–</td><td>–</td><td>–</td></tr>
+    </tbody>
+  </table></div>
+  <p>Snel draaien = grotere stappen (bv. Ci x 5, datum per week, FFD per 50 mm).</p>
+</section>
+
+<section id="bijwerken">
+  <h2><span class="nr">16</span>Software bijwerken</h2>
+  <ol class="stappen">
+    <li>Batterij minstens <b>30 %</b> (anders weigert het toestel).</li>
+    <li>Open de wifi-pagina (hoofdstuk 11) → <b>Software bijwerken</b>.</li>
+    <li>Kies het bestand <code>firmware.bin</code> → <b>Laden</b>.</li>
+    <li>"OK - toestel start opnieuw". Niet uitzetten tijdens het laden.</li>
+  </ol>
+  <p>Mislukt het? Dan blijft de oude software gewoon werken.</p>
+  <div class="let"><p>Na een update met nieuwe instellingen kunnen de instellingen terug op standaard staan. Het logboek blijft altijd bewaard. Kijk na: bronnen, attesten, kalibratie.</p></div>
+</section>
+
+<section id="onderhoud">
+  <h2><span class="nr">17</span>Onderhoud en veiligheid</h2>
+  <ul>
+    <li>Na gebruik: koppelmiddel van de taster en het toestel vegen.</li>
+    <li>LEMO-bussen droog en proper houden. Dopje erop als er geen kabel in zit.</li>
+    <li>Scherm: zacht doekje, geen oplosmiddel (acryl).</li>
+    <li>Niet onder water. Regen: afvegen en open laten drogen.</li>
+    <li>Binnenin staat <b>± 100 V</b> voor de taster. Alleen openen met de batterij uitgetrokken.</li>
+    <li>Kalibreer bij elke nieuwe taster en regelmatig op een trappenblok.</li>
+  </ul>
+</section>
+
+<section id="problemen">
+  <h2><span class="nr">18</span>Problemen oplossen</h2>
+  <div class="tabel"><table>
+    <thead><tr><th>Probleem</th><th>Oorzaak</th><th>Oplossing</th></tr></thead>
+    <tbody>
+      <tr><td>Altijd "--,-"</td><td>Geen koppeling, gain te laag, verkeerde stekker</td><td>Koppelmiddel, gain hoger, zender in T (links)</td></tr>
+      <tr><td>Dikte springt</td><td>Ruis, slechte koppeling</td><td>Gain lager, drempel hoger, taster stil houden</td></tr>
+      <tr><td>Dikte dubbel zo groot</td><td>Dunne wand in P-E</td><td>E-E gebruiken, of Taster = duaal</td></tr>
+      <tr><td>Dikte te groot op een geverfde buis</td><td>Verf telt mee in P-E</td><td>E-E gebruiken</td></tr>
+      <tr><td>Dikte klopt niet op het trappenblok</td><td>Niet gekalibreerd voor deze taster</td><td>Kalibreren (hoofdstuk 6)</td></tr>
+      <tr><td>Te dik op een warme leiding</td><td>Geen temperatuurcorrectie</td><td>IR aan of temperatuur ingeven</td></tr>
+      <tr><td>Zelftest: Klok FOUT</td><td>Knoopcel klok leeg</td><td>CR2032 / LIR2032 in de klokmodule vervangen, klok instellen</td></tr>
+      <tr><td>Zelftest: FPGA FOUT</td><td>Losse draad of FPGA niet geladen</td><td>Draden SPI nakijken (zie aansluitschema)</td></tr>
+      <tr><td>Belichtingstijd raar</td><td>Verkeerde bron, attest of film</td><td>Nieuwe opdracht nakijken, attestdatum nakijken</td></tr>
+      <tr><td>Wifi-netwerk niet te zien</td><td>Uitlezen niet gestart</td><td>Menu → Uitlezen → drukken</td></tr>
+      <tr><td>GEHEUGEN VOL</td><td>± 2.460 metingen bewaard</td><td>Uitlezen, dan Alles wissen</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="gegevens">
+  <h2><span class="nr">19</span>Technische gegevens</h2>
+  <div class="tabel"><table>
+    <tbody id="tech-tabel">
+      <tr><th>Afmetingen</th><td>182 x 106 x 44 mm (met lipjes 200 x 118)</td></tr>
+      <tr><th>Behuizing</th><td>PC (polycarbonaat), wand 3 mm, zwart. Titel en typeplaatje in blauw. Op de achterkant: typeplaatje met serienummer (S/N TE-0001) en een QR-code naar deze handleiding.</td></tr>
+      <tr><th>Scherm</th><td>5", 800 x 480</td></tr>
+      <tr><th>Meten</th><td>P-E, E-E, min-scan. 54 MHz, 2048 punten. Gain 2 - 47 dB.</td></tr>
+      <tr><th>Taster</th><td>2 x LEMO 00. Duaal of enkelvoudig (in simulatie getest met 2,25 en 5 MHz).</td></tr>
+      <tr><th>Puls</th><td>± 100 V, ± 90 ns</td></tr>
+      <tr><th>Geheugen</th><td>9,9 MB: ± 2.460 metingen met A-scan</td></tr>
+      <tr><th>Uitlezen</th><td>Wifi (eigen netwerk, webpagina) en Bluetooth LE</td></tr>
+      <tr><th>Temperatuur</th><td>IR-thermometer MLX90614 (optie), -70 tot 380 °C</td></tr>
+      <tr><th>Belichting</th><td>Structurix (Waygate), zelfde als RT Calc. Ir192, Se75. D4, D5, D7, D8, DRT.</td></tr>
+      <tr><th>Batterij</th><td>LiPo 5000 mAh, USB-C laden</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<p class="voet">Exposure Time Meter · Thomas Eykens · 2026. Schermbeelden komen uit de echte software (simulator op de pc).</p>
+</main>
+</div>
